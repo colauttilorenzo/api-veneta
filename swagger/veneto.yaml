@@ -1,0 +1,370 @@
+openapi: 3.1.0
+info:
+  title: API Veneto Demo
+  version: 1.0.0
+  description: API de esempio co status code spiegà in dialeto veneto.
+
+servers:
+  - url: http://localhost:3000
+
+tags:
+  - name: Resources
+    description: Operazioni su risorse
+
+paths:
+  /resources:
+    post:
+      tags:
+        - Resources
+      summary: Crea na risorsa
+      operationId: createResource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateResourceRequest'
+      responses:
+        '201':
+          description: Fato ben, tuto a posto!
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '402':
+          $ref: '#/components/responses/PaymentRequired'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /resources/async:
+    post:
+      tags:
+        - Resources
+      summary: Crea na risorsa in maniera asìncrona
+      operationId: createResourceAsync
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateResourceRequest'
+      responses:
+        '202':
+          description: Ricevù, se ghe pensa dopo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAcceptedResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '402':
+          $ref: '#/components/responses/PaymentRequired'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+  /resources/{id}:
+    put:
+      tags:
+        - Resources
+      summary: Modifica na risorsa
+      operationId: updateResource
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: Resource Id.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateResourceRequest'
+      responses:
+        '200':
+          description: Tuto a posto!
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '402':
+          $ref: '#/components/responses/PaymentRequired'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+    delete:
+      tags:
+        - Resources
+      summary: Scancela na risorsa
+      operationId: deleteResource
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: Resource Id.
+      responses:
+        '204':
+          description: Fato, no ghe xe altro da dir.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '402':
+          $ref: '#/components/responses/PaymentRequired'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '501':
+          $ref: '#/components/responses/NotImplemented'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+
+components:
+  schemas:
+    CreateResourceRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          example: Ombra de vin
+        description:
+          type: string
+          example: Na risorsa nova
+
+    UpdateResourceRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          example: res_123
+        name:
+          type: string
+          example: Ombra sprissada
+        description:
+          type: string
+          example: Risorsa modificada
+
+    DeleteResourceRequest:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          example: res_123
+
+    ResourceResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: res_123
+        name:
+          type: string
+          example: Ombra de vin
+        description:
+          type: string
+          example: Na risorsa de esempio
+        status:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: Tuto a posto!
+
+    AsyncAcceptedResponse:
+      type: object
+      properties:
+        jobId:
+          type: string
+          example: job_456
+        status:
+          type: integer
+          example: 202
+        message:
+          type: string
+          example: Ricevù, se ghe pensa dopo.
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: Bad Request
+        message:
+          type: string
+          example: No se capisse gnente de quel che te ghe mandà
+
+  responses:
+    BadRequest:
+      description: No se capisse gnente de quel che te ghe mandà.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 400
+            error: Bad Request
+            message: No se capisse gnente de quel che te ghe mandà
+
+    Unauthorized:
+      description: No te sì mia autorizà, prima bisogna farse riconóssar.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 401
+            error: Unauthorized
+            message: No te sì mia autorizà, prima bisogna farse riconóssar
+
+    PaymentRequired:
+      description: Prima de ndar vanti, bisogna pagar.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 402
+            error: Payment Required
+            message: Prima de ndar vanti, bisogna pagar
+
+    Forbidden:
+      description: No te pol entrar, xe vietà.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 403
+            error: Forbidden
+            message: Do veto more,t xe vietà
+
+    NotFound:
+      description: No se trova gnente, sparìo!
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 404
+            error: Not Found
+            message: No se trova gnente, sparìo!
+
+    UnprocessableEntity:
+      description: Gavemo capìo, ma cussì no se pol far.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 422
+            error: Unprocessable Entity
+            message: Gavemo capìo, ma cussì no se pol far
+
+    TooManyRequests:
+      description: Piano co le richieste, te stè esagerando.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 429
+            error: Too Many Requests
+            message: Piano co le richieste, te stè esagerando
+
+    InternalServerError:
+      description: Xe tuto rotto là drento al server.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 500
+            error: Internal Server Error
+            message: Xe tuto rotto là drento al server
+
+    NotImplemented:
+      description: Sta roba qua no l'avemo ancora fata.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 501
+            error: Not Implemented
+            message: Sta roba qua no l'avemo ancora fata
+
+    ServiceUnavailable:
+      description: El servizio adesso no'l xe disponibile, torna dopo.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            status: 503
+            error: Service Unavailable
+            message: El servizio adesso no'l xe disponibile, torna dopo
